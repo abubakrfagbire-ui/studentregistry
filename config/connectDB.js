@@ -1,16 +1,18 @@
-const mongoose = require('mongoose');
+const mongoose = require('mongoose');       
+const Student =("../model/studentModel");
 
 const connectDB = async () => {
-try{
-    await mongoose.connect('mongodb://localhost:27017/school', {
-        useNewUrlParser: true,
-        useUnifiedTopology: true
+  try {
+    mongoose.connection.on('connected', () => {
+      console.log('MongoDB connected successfully');
     });
-    console.log('MongoDB connected sucessfully');
-}   catch (error) {
-    console.error("mongoDB connection error");
-    process.exit(1);
-}
-};
+    await mongoose.connect(`${process.env.MONGO_URI}/
+        StudentRegistry`)
+    } catch (err) {
+      console.error('Error.message');
+      process.exit(1);
+    }
+  }
 module.exports = connectDB;
+
    

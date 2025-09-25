@@ -1,9 +1,10 @@
-const authMiddleware = (req, res, next) => {
-    const secretKey = req.headers['x-secret-key']; // Or req.query.key
-    if (!secretKey || secretKey !== process.env.SECRET_KEY) {
-        return res.status(401).json({ error: 'Unauthorised' });
-    }
-    next();
-};
-
+const basicAuth = require('express-basic-auth');
+// Basic Auth Middleware
+ const  authMiddleware =(
+    basicAuth({
+        users: {admin : 'admin123', instructor : 'devcent2025'},
+        challenge: true,
+        unauthorizedResponse: (req) => req.auth ? 'Credentials rejected' : 'No credentials provided'
+    })
+ )
 module.exports = authMiddleware;

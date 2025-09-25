@@ -1,16 +1,19 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
+const connectDB = ('./config/connectDB.js');
 
 const studentRoutes = require('./routes/student');
-const coursesRoutes = require('./routes/courses');
+const courseRoutes = require('./routes/courses');
 const loggingMiddleware = require('./middleware/logging');
 const validationMiddleware = require('./middleware/validation');
 const authMiddleware = require('./middleware/auth');
-const connectDB = require('./config/connectDB');
+
+
+connectDB();
 
 // Connect to MongoDB
-connectDB();
+
 
 // Middleware
 app.use(express.json());
@@ -19,7 +22,7 @@ app.use(validationMiddleware);
 
 // Protect /api routes with authentication
 app.use('/api', authMiddleware, studentRoutes);
-app.use('/api', authMiddleware, coursesRoutes);
+app.use('/api', authMiddleware, courseRoutes);
 
 // Custom key-check middleware for /api/courses GET
 function checkey(req, res, next) {
@@ -42,6 +45,6 @@ if (!PORT) {
 }
 
 // Start server
-app.listen(PORT, () => {
-    console.log(`${process.env.APP_NAME} is running on port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`🚀 ${APP_NAME} is running on port ${PORT}`);
+  });
